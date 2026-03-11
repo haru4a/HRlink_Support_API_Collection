@@ -1,0 +1,52 @@
+info:
+  name: Удаление дублей сотрудников blue
+  type: http
+  seq: 8
+
+http:
+  method: POST
+  url: http://{{monolith}}/internal/api/v1/clients/{{client_id}}/deduplication/employees
+  headers:
+    - name: Server-Api-Token
+      value: Configured f936dc91-94a2-40e7-87b8-62996f17d4d2
+    - name: Host
+      value: ekd-monolith
+    - name: Tenant-Id
+      value: "{{tenant_id}}"
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |
+      {
+      "employees": 
+      [
+        {
+          "oldEmployeeId": "08562dab-33d7-49cd-8588-771edcbf37a8",
+          "newEmployeeId": "5b8c584e-47a5-4697-8de7-84b571fb4669"
+        }
+      ]
+
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  Generated from cURL: curl --location 'http://10.10.1.139/internal/api/v1/clients/7a9d4466-19bb-4f67-9adb-cf11d08a35b4/deduplication/employees' \
+  --header 'Server-Api-Token: Configured DTYvhT5+WfcqcJr4bdOkM6geM5HDtsIOYvzboNlX_qvj7Ox4' \
+  --header 'Host: ekd-monolith' \
+  --header 'Tenant-Id: 870aadf0-18b0-461b-ab8d-4e5410f14d39' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "employees": [
+      {
+        "oldEmployeeId": "98c476ed-e788-4a8e-80d8-ab0faa3972ce",
+        "newEmployeeId": "66954b86-bae9-4883-9969-1991e4a9de5d"
+      }
+    ]
+  }'

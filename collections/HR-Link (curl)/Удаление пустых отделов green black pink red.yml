@@ -1,0 +1,55 @@
+info:
+  name: Удаление пустых отделов green black pink red
+  type: http
+  seq: 10
+
+http:
+  method: POST
+  url: http://{{monolith}}/internal/api/v1/clients/{{client_id}}/deduplication/clientDepartments
+  headers:
+    - name: Server-Api-Token
+      value: Configured DTYvhT5+WfcqcJr4bdOkM6geM5HDtsIOYvzboNlX_qvj7Ox4
+    - name: Host
+      value: ekd-monolith
+    - name: Tenant-Id
+      value: "{{tenant_id}}"
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+         "legalEntityIds": [                              /*удалятся все пустые отделы из указанных ЮЛ, если не указаны конкретные отделы ниже*/
+            "1076dae2-709b-4ffd-ac3b-d718201520d8",
+            "7872d50c-77c3-43e8-809c-ae7842ab6c05"
+         ],
+         "clientDepartmentIds": [                         /*удалятся указанные отделы*/
+              "b4a60aff-e172-46a6-8935-14e6beb8d58b",
+              "7e43114c-8c92-456a-8289-ee2596dcbac3",
+              "56567a36-6b9f-4f6a-88c7-ca3c4cf9b0af"
+         ]
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  Доки: [https://confluence.myhrlink.ru/pages/viewpage.action?pageId=53095180](https://confluence.myhrlink.ru/pages/viewpage.action?pageId=53095180)
+
+  Generated from cURL: curl --location '[http://10.10.1.139/internal/api/v1/clients/7a9d4466-19bb-4f67-9adb-cf11d08a35b4/deduplication/employees'](http://10.10.1.139/internal/api/v1/clients/7a9d4466-19bb-4f67-9adb-cf11d08a35b4/deduplication/employees')  
+  \--header 'Server-Api-Token: Configured DTYvhT5+WfcqcJr4bdOkM6geM5HDtsIOYvzboNlX_qvj7Ox4'  
+  \--header 'Host: ekd-monolith'  
+  \--header 'Tenant-Id: 870aadf0-18b0-461b-ab8d-4e5410f14d39'  
+  \--header 'Content-Type: application/json'  
+  \--data '{  
+  "employees": \[  
+  {  
+  "oldEmployeeId": "98c476ed-e788-4a8e-80d8-ab0faa3972ce",  
+  "newEmployeeId": "66954b86-bae9-4883-9969-1991e4a9de5d"  
+  }  
+  \]  
+  }'

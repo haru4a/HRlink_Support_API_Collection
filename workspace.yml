@@ -1,0 +1,12 @@
+opencollection: 1.0.0
+info:
+  name: "HRlink_Support"
+  type: workspace
+
+collections:
+  - name: "HR-Link (curl)"
+    path: "collections/HR-Link (curl)"
+
+specs:
+
+docs: ''

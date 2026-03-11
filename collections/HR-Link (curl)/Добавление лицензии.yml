@@ -1,0 +1,29 @@
+info:
+  name: Добавление лицензии
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: https://license.hr-link.ru/api/v1/tenants/{{tenant-id}}/licensePackages
+  headers:
+    - name: License-Manager-Token
+      value: 2b25e2d7-30e9-4254-9878-ab088295a3dd
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+          "startDate": "2022-02-01T00:00:00Z",
+          "endDate": "2023-01-31T23:59:00Z",
+          "userCount": "540",
+          "adminHrCount": "25"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

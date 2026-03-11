@@ -1,0 +1,19 @@
+info:
+  name: Подтягивание ПРР статуса
+  type: http
+  seq: 5
+
+http:
+  method: GET
+  url: https://{{portal}}.hr-link.ru/api/v1/integrations/prr/signingNotification/{{prr_notification_url_token}}?documentId={{prr_document_id}}
+  params:
+    - name: documentId
+      value: "{{prr_document_id}}"
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

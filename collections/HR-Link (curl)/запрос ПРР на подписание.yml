@@ -1,0 +1,53 @@
+info:
+  name: запрос ПРР на подписание
+  type: http
+  seq: 14
+
+http:
+  method: POST
+  url: https://ekd-api-integration.trudvsem.ru/docs
+  headers:
+    - name: Authorization
+      value: Basic TOKEN
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+
+      "userId": "prr_user_id",
+
+      "name": "document_type",
+
+      "fileName": "file_name",
+
+      "file": "file_base64"
+
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  Generated from cURL: curl --location 'https://ekd-api-integration.trudvsem.ru/docs' \
+
+  --header 'Authorization: Basic TOKEN' \
+
+  --header 'Content-Type: application/json' \
+
+  --data '{
+
+  "userId": "prr_user_id",
+
+  "name": "document_type",
+
+  "fileName": "file_name",
+
+  "file": "file_base64"
+
+  }'

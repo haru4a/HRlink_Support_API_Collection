@@ -1,0 +1,29 @@
+info:
+  name: Отключение/включение тенанта
+  type: http
+  seq: 7
+
+http:
+  method: PUT
+  url: http://{{monolith}}/internal/api/v1/tenants/switchEnabling
+  headers:
+    - name: Server-Api-Token
+      value: Configured DTYvhT5+WfcqcJr4bdOkM6geM5HDtsIOYvzboNlX_qvj7Ox4
+    - name: Content-Type
+      value: application/json
+    - name: Host
+      value: ekd-monolith
+  body:
+    type: json
+    data: |-
+      {  
+          "tenantIds": ["84ae0128-2830-4e80-82fc-acb0f564d425"],
+          "type": "ENABLE"  // ENABLE | DISABLE (включить|выключить)
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

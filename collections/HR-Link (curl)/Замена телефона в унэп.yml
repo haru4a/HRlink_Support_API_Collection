@@ -1,0 +1,38 @@
+info:
+  name: Замена телефона в унэп
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: https://zorro.hr-link.ru/api/v1/nqesPhoneChangeRequests
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: Zorro-Api-Token
+      value: 19aaeb91-ea53-429c-88d8-0bea502c0a41
+  body:
+    type: json
+    data: |-
+      {
+          "fingerprint": "EB17864B27971DE0F90463654690C31FD02F54F7",
+          "phone": "+79123506060",
+          "callbackUrl": "http://gag.hr-link.local",
+          "correlationId": "37334116-e1f2-4acf-88b9-1b90e932f79e"
+      }
+  auth:
+    type: bearer
+    token: 223cb3d3-e093-49fc-9a61-ad1697c39e26
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  zorro-token: zoro.person -> zorro.nqes_issue_request -> zorro.arbitrator -> zorro.arbitrator_token
+
+  fingerprint: zorro.person -> nqes_issue_request -> certificate (fingerprint)
+
+  correlationId: сгенерить uuid самому

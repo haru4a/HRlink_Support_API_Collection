@@ -1,0 +1,36 @@
+info:
+  name: Смена канала УНЭП
+  type: http
+  seq: 6
+
+http:
+  method: PUT
+  url: https://zorro.hr-link.ru/api/v1/changeNqesChannelType
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: Zorro-Api-Token
+      value: 19aaeb91-ea53-429c-88d8-0bea502c0a41
+  body:
+    type: json
+    data: |-
+      {
+        "certificates": [                                               
+      {
+              "fingerprint": "43214fda-347a-4699-9c2d-2f6dbae9dc95",
+              "channel": {
+                  "value": "mbardaenko+1@hr-link.ru",
+                  "type": "EMAIL"
+              }
+          }
+        ]
+      }
+  auth:
+    type: bearer
+    token: 223cb3d3-e093-49fc-9a61-ad1697c39e26
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

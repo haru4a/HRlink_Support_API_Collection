@@ -1,0 +1,28 @@
+info:
+  name: Создать первого пользователя
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: https://app-onprem14.myhrlink.ru/api/v1/registration
+  headers:
+    - name: License-Manager-Token
+      value: 2b25e2d7-30e9-4254-9878-ab088295a3dd
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |
+      {
+          "login": "mbardaenko@hr-link.ru",
+          "password": "EqtY88O8!",
+          "snils": "107-356-545 52" 
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

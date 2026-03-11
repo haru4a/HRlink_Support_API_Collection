@@ -1,0 +1,47 @@
+info:
+  name: ekd-ftp-uploader Выгрузка документооборота на сервер клиента
+  type: http
+  seq: 12
+
+http:
+  method: POST
+  url: http://10.10.1.134/internal/api/v1/clients/{{clientId}}/uploadingSettings
+  headers:
+    - name: Server-Api-Token
+      value: Configured DTYvhT5+WfcqcJr4bdOkM6geM5HDtsIOYvzboNlX_qvj7Ox4
+    - name: Host
+      value: ekd-ftp-uploader
+    - name: Tenant-Id
+      value: "{{tenant_id}}"
+      disabled: true
+  body:
+    type: json
+    data: |-
+      {
+          "tenantId": "0d35e271-c4c9-456a-8d2f-61cbe8d17ac4",
+          "protocol": "SFTP",
+          "rootDirectory": "/backup",
+          "username": "HRLink",
+          "password": "A(_RO65=h}]Is6_",
+          "hostname": "94.140.197.66",
+          "port": 6122,
+          "startUploadingDate": "2021-09-06T00:00:00Z",
+          "execPbszEnabled": true,
+          "localPassiveModeEnabled": true,
+          "forceUtf8ControlEncodingEnabled": true,
+          "sendOptionUtf8Enabled": true,
+          "pathNameRestrictions": { 
+              "legalEntityNameMaxLength": 47,
+              "signerNameMaxLength": 60,
+              "typeNameMaxLength": 47,
+              "fileNameMaxLength": 80,
+              "allPathMaxLength": 257  
+          }
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

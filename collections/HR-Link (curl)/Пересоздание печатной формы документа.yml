@@ -1,0 +1,60 @@
+info:
+  name: Пересоздание печатной формы документа
+  type: http
+  seq: 13
+
+http:
+  method: POST
+  url: http://{{monolith}}/internal/api/v1/documents/recreatePrintForm
+  headers:
+    - name: Tenant-Id
+      value: "{{tenantId}}"
+    - name: Server-Api-Token
+      value: Configured DTYvhT5+WfcqcJr4bdOkM6geM5HDtsIOYvzboNlX_qvj7Ox4
+    - name: Host
+      value: ekd-monolith
+  body:
+    type: json
+    data: |-
+      {
+          "documentIds": ["c82cb62d-d29f-46c0-9443-b974009d91fb"]
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  ## Внутренний API-метод пересоздания печатной формы документа
+
+    
+  [https://pira.myhrlink.ru/browse/HRL-3323](https://pira.myhrlink.ru/browse/HRL-3323)
+
+  **Аутентификация:**
+
+  Configured Sever-Api-Token  
+
+  **Заголовки:**
+
+  - Tenant-Id - значение ID тенанта
+      
+  - (заголовок аутентификации по Configured токену)
+      
+
+  **Тело запроса:**
+
+  ``` json
+  {
+      "documentIds": ["1840cbe7-c5e9-469f-8390-6eccc2b357ca", "731e87bb-d81a-4648-806f-255e1e086e71", "131561a0-5a1a-4cc1-99eb-e37fc8d5c090"]
+  }
+
+   ```
+
+  В тело запроса передается список ID документов, для которых необходимо пересоздать печатную форму  
+
+  **Валидации:**
+
+  - Количество ID документов в запросе не превышает 1000.

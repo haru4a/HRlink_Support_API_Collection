@@ -1,0 +1,33 @@
+info:
+  name: Изменение-обновление лицензии
+  type: http
+  seq: 2
+
+http:
+  method: PUT
+  url: https://license.hr-link.ru/api/v1/tenants/{{tenant-id}}/licensePackages/{{licensePackageId}}
+  headers:
+    - name: License-Manager-Token
+      value: 2b25e2d7-30e9-4254-9878-ab088295a3dd
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+          "startDate": "2026-02-12T08:22:59.000Z",
+          "endDate": "2027-04-29T20:59:59.000Z",
+          "userCount": "12300",
+          "adminHrCount": "123",
+          "packageSmsLimit": "1000",
+          "monthlySmsLimit": "100",
+          //"newsEnabled": true, //для включения функционала HRlinkPRO
+          "version": "1"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

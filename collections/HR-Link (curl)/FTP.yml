@@ -1,0 +1,59 @@
+info:
+  name: FTP
+  type: http
+  seq: 15
+
+http:
+  method: POST
+  url: http://10.10.1.139/internal/api/v1/clients/bd95ea02-44b1-4d5e-8b2e-6f0ff0f9a067/uploadingSettings
+  headers:
+    - name: Server-Api-Token
+      value: Configured DTYvhT5+WfcqcJr4bdOkM6geM5HDtsIOYvzboNlX_qvj7Ox4
+    - name: Content-Type
+      value: application/json
+    - name: Host
+      value: ekd-ftp-uploader
+  body:
+    type: json
+    data: |-
+      {
+          "tenantId": "63290690-ef01-4c20-b9b2-676e2d22356d",
+          "protocol": "SFTP",
+          "rootDirectory": "/hrlink/",
+          "username": "hrlink-arch",
+          "password": "XMv0WxrO8vqW5TrD",
+          "hostname": "hosting3.asu.ru",
+          "port": 22,
+          "startUploadingDate": "2024-01-01T00:00:00Z",
+          "execPbszEnabled": false,
+          "localPassiveModeEnabled": true,
+          "forceUtf8ControlEncodingEnabled": true,
+          "sendOptionUtf8Enabled": true
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  Generated from cURL: curl --location 'http://10.10.1.130/internal/api/v1/clients/448d918f-828d-4d2b-83de-6469f03c0dcd/uploadingSettings' \
+  --header 'Server-Api-Token: Configured ' \
+  --header 'Content-Type: application/json' \
+  --header 'Host: ekd-ftp-uploader' \
+  --data '{
+      "tenantId": "9ff1d724-66a6-4fa1-be8f-afad59f72008",
+      "protocol": "SFTP",
+      "rootDirectory": "/home/ftp_spar/sftp",
+      "username": "ftp_spar",
+      "password": "",
+      "hostname": "91.199.4.52",
+      "port": 44322,
+      "startUploadingDate": "2022-05-06T00:00:00Z",
+      "execPbszEnabled": false,
+      "localPassiveModeEnabled": true,
+      "forceUtf8ControlEncodingEnabled": true,
+      "sendOptionUtf8Enabled": true
+  }'

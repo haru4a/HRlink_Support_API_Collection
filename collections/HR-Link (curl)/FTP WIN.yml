@@ -1,0 +1,61 @@
+info:
+  name: FTP WIN
+  type: http
+  seq: 16
+
+http:
+  method: POST
+  url: http://10.10.1.69/internal/api/v1/clients/1ad914a4-2402-4089-85de-5111ac37dd97/uploadingSettings
+  headers:
+    - name: Server-Api-Token
+      value: Configured
+    - name: Content-Type
+      value: application/json
+    - name: Host
+      value: ekd-ftp-uploader
+  body:
+    type: json
+    data: |-
+      {
+          "tenantId": "fb8833f0-7b92-47a7-a091-372ce05bc30b",
+          "protocol": "FTPS",
+          "rootDirectory": "/hrlink",
+          "username": "HRLink",
+          "password": "",
+          "hostname": "85.92.117.221",
+          "port": 21,
+          "startUploadingDate": "2024-01-10T00:00:00Z",
+          "execPbszEnabled": true,
+          "localPassiveModeEnabled": false,
+          "forceUtf8ControlEncodingEnabled": true,
+          "sendOptionUtf8Enabled": true,
+          "path_name_restrictions":{"allPathMaxLength": 257, "fileNameMaxLength": 80, "typeNameMaxLength": 47, "noReplacingSymbols": null, "signerNameMaxLength": 60, "legalEntityNameMaxLength": 47}
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  Generated from cURL: curl --location 'http://10.10.1.69/internal/api/v1/clients/1ad914a4-2402-4089-85de-5111ac37dd97/uploadingSettings' \
+  --header 'Server-Api-Token: Configured ' \
+  --header 'Content-Type: application/json' \
+  --header 'Host: ekd-ftp-uploader' \
+  --data '{
+      "tenantId": "fb8833f0-7b92-47a7-a091-372ce05bc30b",
+      "protocol": "FTPS",
+      "rootDirectory": "/hrlink",
+      "username": "HRLink",
+      "password": "",
+      "hostname": "85.92.117.221",
+      "port": 21,
+      "startUploadingDate": "2024-01-10T00:00:00Z",
+      "execPbszEnabled": true,
+      "localPassiveModeEnabled": false,
+      "forceUtf8ControlEncodingEnabled": true,
+      "sendOptionUtf8Enabled": true,
+      "path_name_restrictions":{"allPathMaxLength": 257, "fileNameMaxLength": 80, "typeNameMaxLength": 47, "noReplacingSymbols": null, "signerNameMaxLength": 60, "legalEntityNameMaxLength": 47}
+  }'
